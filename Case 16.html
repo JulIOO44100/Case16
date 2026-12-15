@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101432">
+  <meta name="description" content="Recap’Pâtes 2026 — le Wrapped le plus gourmand de Maureen. 230 jours de pâtes, une histoire d’amour et beaucoup de carbonara.">
+  <title>Recap’Pâtes 2026 — Le Wrapped de Maureen 🍝</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#13152e;--cream:#fffaf0;--yellow:#f6ee68;--pink:#ff73bd;--red:#ed3d38;--lime:#c8f76d;--blue:#2263e9;--lav:#ba97ed}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{font-family:'Space Grotesk','DM Sans',system-ui,-apple-system,Arial,sans-serif;background:var(--ink);color:var(--cream);overflow:hidden;-webkit-tap-highlight-color:transparent}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    ::selection{background:var(--pink);color:#17142b}
+    .noise{position:fixed;inset:0;pointer-events:none;z-index:25;opacity:.095;mix-blend-mode:screen;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 180 180%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%22.5%22/%3E%3C/svg%3E')}
+    .progress{position:fixed;top:max(14px,env(safe-area-inset-top));left:clamp(18px,4.6vw,72px);right:clamp(18px,4.6vw,72px);z-index:40;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;max-width:1450px;margin:auto}
+    .progress button{padding:0;height:5px;border:0;border-radius:20px;background:#fff6;overflow:hidden;position:relative}
+    .progress button span{position:absolute;inset:0;background:#fff;width:0;transition:width .4s}
+    .progress button.is-done span,.progress button.is-active span{width:100%}
+    .progress button.is-active{box-shadow:0 0 0 1px #fffa}
+    .topbar{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 25px);left:clamp(18px,4.6vw,72px);right:clamp(18px,4.6vw,72px);display:flex;align-items:center;justify-content:space-between;z-index:40;gap:12px;max-width:1450px;margin:auto;pointer-events:none}
+    .brand-line{display:flex;align-items:center;gap:12px;min-width:0}
+    .barilla{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;position:relative;width:92px;height:46px;color:white;background:#d52030;border-radius:50%;font-family:Georgia,'Trebuchet MS',serif;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-2px;box-shadow:0 5px 0 #0001;transform:rotate(-5deg);text-shadow:0 1px 0 #ffffff33}
+    .barilla.sm{width:70px;height:35px;font-size:20px}
+    .brand-line small{font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;max-width:200px}
+    .chapter{font-size:12px;font-weight:800;letter-spacing:.13em;background:#ffffff20;padding:11px 15px;border:1px solid #ffffff3d;border-radius:999px;white-space:nowrap}
+    .deck{height:100%;width:100%;position:relative;isolation:isolate}
+    .slide{position:absolute;inset:0;display:grid;place-items:center;visibility:hidden;opacity:0;transform:translateY(25px) scale(1.025);transition:opacity .43s ease,transform .43s ease,visibility .43s;overflow:hidden;pointer-events:none;background:var(--bg);color:var(--fg)}
+    .slide.active{visibility:visible;opacity:1;transform:none;pointer-events:auto;z-index:2}
+    .slide::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(45deg,transparent 0 41px,currentColor 42px 43px,transparent 44px 103px);mask-image:linear-gradient(120deg,transparent 30%,black 115%)}
+    .slide .inner{width:min(1260px,100%);height:100%;min-height:0;padding:clamp(100px,13vh,150px) clamp(24px,6.8vw,95px) clamp(110px,13vh,160px);position:relative;display:flex;flex-direction:column;justify-content:center;z-index:3}
+    .eyebrow{font-size:clamp(11px,1.35vw,15px);font-weight:800;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:clamp(13px,3vh,28px)}
+    .eyebrow::before{content:'';width:30px;height:3px;background:currentColor;display:inline-block}
+    h1,h2,p{margin:0}
+    h1,h2{font-weight:800;line-height:.91;letter-spacing:-.083em}
+    h1{font-size:clamp(70px,12.6vw,180px)}
+    h2{font-size:clamp(68px,10.5vw,145px)}
+    .tall-title{max-width:920px}
+    .lede{max-width:600px;font-size:clamp(17px,2.1vw,25px);line-height:1.28;font-weight:600;letter-spacing:-.028em;margin-top:clamp(24px,3vh,36px)}
+    .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;border-radius:999px;border:2px solid currentColor;padding:12px 17px;width:max-content;max-width:100%;transform:rotate(-3deg)}
+    .underline-wiggle{text-decoration:underline;text-decoration-style:wavy;text-decoration-thickness:4px;text-underline-offset:12px}
+    .shape{position:absolute;pointer-events:none;z-index:1}
+    .star{font-size:clamp(75px,15vw,260px);font-weight:900;animation:rotate-slow 19s linear infinite}
+    .ring{border:clamp(28px,5vw,70px) solid currentColor;border-radius:50%;width:clamp(330px,52vw,720px);height:clamp(330px,52vw,720px);opacity:.2;animation:float 7s ease-in-out infinite alternate}
+    .asterisk{font-size:clamp(170px,35vw,480px);line-height:1;font-weight:700;animation:rotate-slow 26s linear infinite}
+    .stamp{position:absolute;right:9%;top:24%;font-size:15px;line-height:1.2;font-weight:900;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:#fff;padding:22px;border-radius:50%;width:114px;height:114px;display:grid;place-items:center;text-align:center;transform:rotate(15deg);box-shadow:9px 9px 0 #0001}
+    @keyframes float{to{transform:translate(20px,-25px) rotate(15deg)}}
+    @keyframes rotate-slow{to{transform:rotate(360deg)}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+    .nav{position:fixed;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 8px);left:clamp(18px,4.6vw,72px);right:clamp(18px,4.6vw,72px);max-width:1450px;margin:auto;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+    .nav-side{display:flex;gap:10px;align-items:center}
+    .round{border:1.5px solid #fff9;background:#ffffff24;color:#fff;backdrop-filter:blur(8px);border-radius:50%;height:52px;width:52px;display:grid;place-items:center;font-size:23px;transition:transform .2s,background .2s;pointer-events:auto}
+    .round:hover{background:#ffffff4c;transform:translateY(-2px)}
+    .round:disabled{opacity:.26;cursor:default;transform:none}
+    .nav-hint{font-weight:700;letter-spacing:.11em;font-size:11px;text-transform:uppercase;color:#fff;opacity:.85}
+    .next{border:0;border-radius:999px;background:#fff;color:#16152e;display:flex;gap:15px;align-items:center;padding:17px 24px;font-weight:900;font-size:15px;letter-spacing:-.01em;box-shadow:0 9px 0 #0002;transition:transform .2s;pointer-events:auto}
+    .next:hover{transform:translateY(-3px)}
+    .next .arr{font-size:22px;line-height:0}
+    .cover{--bg:#181434;--fg:#fff7e8;background:radial-gradient(circle at 73% 68%,#5f48a3 0%,transparent 42%),radial-gradient(circle at 27% 12%,#553377 0%,transparent 38%),var(--bg)}
+    .cover .hero{position:relative;z-index:4}
+    .cover h1{color:#f7ef63;line-height:.81;filter:drop-shadow(7px 9px 0 #ef5c9d);transform:rotate(-3deg);transform-origin:left center}
+    .cover h1 span{display:block}
+    .cover .lede{color:#fff3ef;max-width:600px}
+    .cover .inner{justify-content:center}
+    .cover .cover-plate{position:absolute;right:-5%;top:23%;width:clamp(300px,44vw,620px);aspect-ratio:1;border:40px solid #ffa5c3;border-radius:50%;box-shadow:inset 0 0 0 18px #f6e96f,0 30px 0 #10092b4a;transform:rotate(21deg);opacity:.8}
+    .cover .cover-plate::before{content:'🍝';position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(120px,24vw,300px);transform:rotate(-21deg);animation:bounce 3s ease-in-out infinite}
+    .cover .cover-plate::after{content:'✦ ✦ ✦';position:absolute;left:2%;top:25%;font-size:29px;letter-spacing:.2em;color:var(--ink);transform:rotate(-24deg)}
+    .intro-chip{margin-top:30px;background:#f3a5d6;color:#17102d;border-radius:999px;padding:12px 18px;font-weight:800;display:inline-block;width:max-content;transform:rotate(2deg)}
+    .number{--bg:#e8f277;--fg:#152a42}
+    .number .massive{font-size:clamp(170px,34vw,455px);line-height:.75;letter-spacing:-.12em;font-weight:800;position:relative;left:-.055em;white-space:nowrap;filter:drop-shadow(10px 12px 0 #d159a2)}
+    .number .number-label{font-size:clamp(25px,4.2vw,56px);font-weight:800;letter-spacing:-.055em;margin:28px 0 0;line-height:1.01}
+    .number .lede{font-size:clamp(16px,1.7vw,21px);margin-top:16px}
+    .number .shape.ring{right:-16%;top:-30%;color:#e06fac}
+    .number .shape.star{right:7%;bottom:8%;color:#e04fa5;transform:rotate(15deg)}
+    .streak{--bg:#af9cf7;--fg:#1f164a}
+    .streak h2{font-size:clamp(88px,16vw,225px);max-width:650px}
+    .streak h2 em{font-style:normal;color:#fffaf1;text-shadow:6px 6px 0 #35228b}
+    .streak .subhead{font-size:clamp(28px,4vw,48px);font-weight:800;margin-top:9px;letter-spacing:-.06em}
+    .streak .dates{margin-top:30px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:clamp(14px,2vw,24px);font-weight:800}
+    .streak .dates b{background:#f8ffac;border-radius:10px;padding:10px 15px;transform:rotate(-3deg)}
+    .streak .dots{display:flex;gap:6px;margin-top:24px;flex-wrap:wrap}
+    .streak .dots i{display:block;width:clamp(16px,3vw,39px);height:clamp(23px,3.8vw,47px);border-radius:50px 50px 12px 12px;background:#ffbc5d;box-shadow:inset 0 -7px #ff6b73;transform:rotate(var(--r))}
+    .streak .shape.asterisk{right:-1%;top:17%;color:#f9ef99}
+    .spag{--bg:#ff79b6;--fg:#221040}
+    .spag h2{font-size:clamp(76px,10vw,145px)}
+    .spag .subhead{font-weight:800;font-size:clamp(22px,3vw,39px);margin-top:18px;color:#fffbea}
+    .spag .plate-art{position:absolute;right:3%;top:15%;width:min(48vw,595px);height:auto;transform:rotate(12deg);filter:drop-shadow(0 26px 0 #55184632);animation:float 6s ease-in-out infinite alternate}
+    .spag .plate-art .noodles{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.65s ease .2s}
+    .spag.active .plate-art .noodles{stroke-dashoffset:0}
+    .spag .shape.star{top:12%;left:46%;color:#ffe66c;font-size:140px}
+    .sauce{--bg:#113c38;--fg:#fff3ce}
+    .sauce h2{font-size:clamp(75px,12vw,164px);color:#e7f78b}
+    .sauce .sauce-badge{align-self:flex-start;background:#f5bc57;color:#241620;padding:15px 19px;font-weight:900;border-radius:12px;transform:rotate(7deg);margin:24px 0 0;font-size:clamp(17px,2vw,23px)}
+    .sauce .bowl{position:absolute;right:-2%;bottom:-18%;width:clamp(400px,51vw,720px);height:clamp(400px,51vw,720px);border-radius:50%;background:#faac50;border:clamp(25px,4vw,51px) solid #d5f09b;box-shadow:0 0 0 15px #f3f1cd,0 24px 0 #0003;display:grid;place-items:center;transform:rotate(17deg)}
+    .sauce .bowl::before{content:'🍝';font-size:clamp(170px,25vw,350px);filter:drop-shadow(8px 8px 0 #0002)}
+    .sauce .shape.star{right:14%;top:15%;font-size:120px;color:#ff72b1}
+    .duo{--bg:#a8e8ed;--fg:#122450}
+    .duo h2{font-size:clamp(69px,9vw,135px)}
+    .duo .cards{display:flex;gap:16px;align-items:stretch;margin-top:35px;position:relative;max-width:750px}
+    .duo .ingredient{flex:1;background:#ffffffc9;border:4px solid #163b72;border-radius:23px;padding:23px 15px;text-align:center;box-shadow:9px 10px 0 #163b72;transform:rotate(-3deg);min-width:0}
+    .duo .ingredient:nth-child(3){transform:rotate(3deg)}
+    .duo .ingredient .emo{font-size:clamp(53px,8vw,95px);line-height:1.25;display:block;margin-bottom:12px}
+    .duo .ingredient strong{font-size:clamp(19px,2.4vw,29px);line-height:1;letter-spacing:-.05em;display:block}
+    .duo .plus{font-size:clamp(41px,5vw,75px);font-weight:900;align-self:center;transform:rotate(12deg);z-index:2}
+    .duo .shape.ring{color:#f94a83;right:-16%;top:16%;border-width:50px}
+    .addict{--bg:#f56d36;--fg:#241041}
+    .addict h2{font-size:clamp(94px,15vw,235px);color:#f9ef73;line-height:.8;transform:rotate(-4deg);text-shadow:8px 9px 0 #1d1645;position:relative;z-index:3}
+    .addict .kicker{font-size:clamp(22px,3.3vw,43px);font-weight:900;letter-spacing:-.05em;margin-bottom:19px}
+    .addict .lede{font-weight:800;background:#fff8dd;color:#221c3c;padding:15px 22px;transform:rotate(2deg);width:max-content;max-width:90%;border-radius:11px;box-shadow:9px 9px 0 #1a1740}
+    .addict .marquee{position:absolute;left:-10%;right:-10%;bottom:18%;font-size:clamp(45px,9vw,125px);color:#ffffff44;white-space:nowrap;font-weight:900;letter-spacing:-.09em;transform:rotate(-9deg);z-index:1}
+    .addict .shape.star{right:8%;top:17%;color:#c4f58d}
+    .love{--bg:#f74164;--fg:#fff9e2}
+    .love h2{font-size:clamp(96px,16vw,220px);position:relative;z-index:3;text-shadow:8px 8px 0 #8e1245;max-width:900px}
+    .love .subhead{font-size:clamp(22px,3.3vw,45px);font-weight:800;margin-top:20px;position:relative;z-index:3}
+    .love .heart-art{position:absolute;right:1%;top:14%;width:clamp(330px,44vw,640px);height:auto;transform:rotate(13deg);filter:drop-shadow(17px 25px 0 #71203a5e);animation:heartbeat 2s ease-in-out infinite}
+    @keyframes heartbeat{0%,100%{transform:rotate(13deg) scale(1)}15%{transform:rotate(13deg) scale(1.055)}30%{transform:rotate(13deg) scale(1)}}
+    .final{--bg:#181433;--fg:#fff8eb;background:radial-gradient(circle at 12% 0%,#4c2870 0,transparent 45%),radial-gradient(circle at 95% 91%,#5c3157 0,transparent 42%),var(--bg)}
+    .final h2{font-size:clamp(65px,9.5vw,125px);color:#f5f372;text-shadow:5px 6px 0 #e966a1}
+    .final .inner{justify-content:center}
+    .final .final-tag{font-size:clamp(16px,1.6vw,21px);font-weight:700;margin:16px 0 19px;max-width:730px}
+    .final .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:820px;width:100%;margin-top:12px}
+    .final .summary article{border-radius:14px;padding:15px 15px 14px;min-height:106px;display:flex;flex-direction:column;justify-content:space-between;color:#26152e;background:#edb3ed;transform:rotate(-1deg)}
+    .final .summary article:nth-child(2){background:#f1ee88;transform:rotate(1deg)}
+    .final .summary article:nth-child(3){background:#a6e8ed}
+    .final .summary article:nth-child(4){background:#ef9c7d;transform:rotate(1deg)}
+    .final .summary article:nth-child(5){background:#c9b3fa}
+    .final .summary article:nth-child(6){background:#a0ecb0;transform:rotate(1deg)}
+    .final .summary span{font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+    .final .summary strong{font-size:clamp(16px,2.2vw,27px);letter-spacing:-.06em;line-height:1.06}
+    .final-actions{display:flex;gap:11px;margin-top:24px;flex-wrap:wrap}
+    .action{background:#f3f16e;color:#211633;font-size:14px;font-weight:900;border:0;border-radius:999px;padding:15px 20px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 0 #0002}
+    .action.secondary{background:transparent;color:#fff;border:2px solid #fff}
+    .toast{position:fixed;z-index:80;bottom:115px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#fff;color:#251939;border-radius:12px;padding:12px 18px;font-size:13px;font-weight:700;text-align:center;max-width:90%;transition:opacity .25s,transform .25s;box-shadow:0 10px 36px #0006}
+    .toast.visible{opacity:1;transform:translate(-50%,0)}
+    .confetti-piece{position:fixed;z-index:60;pointer-events:none;top:-35px;width:11px;height:24px;background:var(--color);left:var(--left);transform:rotate(var(--rot));animation:confetti-fall var(--dur) linear forwards}
+    @keyframes confetti-fall{to{top:110vh;transform:translateX(var(--drift)) rotate(950deg);opacity:0}}
+    @media(min-width:1350px){.cover .hero{max-width:800px}}
+    @media(max-width:850px){
+      .slide .inner{padding:115px 30px 135px}
+      .cover .cover-plate{right:-26%;top:29%;opacity:.48}
+      .spag .plate-art{opacity:.40;right:-13%;top:24%;width:65vw}
+      .sauce .bowl{opacity:.55;right:-26%;bottom:-23%;width:68vw;height:68vw}
+      .love .heart-art{opacity:.55;right:-16%;top:25%}
+      .stamp{right:6%;top:20%;transform:scale(.8) rotate(14deg)}
+    }
+    @media(max-width:600px){
+      .brand-line small{font-size:9px;letter-spacing:.12em}
+      .barilla.sm{width:64px;height:32px;font-size:18px}
+      .chapter{padding:9px 11px;font-size:10px}
+      .slide .inner{padding:111px 24px 135px}
+      .eyebrow{font-size:11px;letter-spacing:.12em}
+      h1{font-size:clamp(67px,17vw,105px)}
+      h2{font-size:clamp(67px,14vw,110px)}
+      .lede{font-size:17px;max-width:360px}
+      .cover h1{font-size:clamp(72px,18vw,112px)}
+      .cover .cover-plate{width:330px;right:-175px;top:27%;border-width:22px}
+      .cover .cover-plate::before{font-size:135px}
+      .cover .intro-chip{font-size:12px}
+      .number .massive{font-size:clamp(156px,39vw,260px)}
+      .number .number-label{font-size:clamp(27px,7vw,42px);line-height:1.02}
+      .number .shape.star{font-size:130px;right:-4%;bottom:15%}
+      .streak h2{font-size:clamp(95px,23vw,160px)}
+      .streak .subhead{font-size:28px}
+      .streak .dates{gap:7px}
+      .streak .shape.asterisk{font-size:220px;right:-20%;top:31%;opacity:.52}
+      .spag h2{font-size:clamp(80px,15vw,125px)}
+      .spag .plate-art{width:380px;right:-205px;top:30%;opacity:.46}
+      .sauce h2{font-size:clamp(74px,16vw,120px)}
+      .sauce .bowl{width:385px;height:385px;right:-200px;bottom:2%;opacity:.44}
+      .duo h2{font-size:clamp(70px,15vw,113px)}
+      .duo .cards{margin-top:40px;gap:5px}
+      .duo .ingredient{padding:17px 7px;border-width:2px;box-shadow:5px 6px 0 #163b72}
+      .duo .ingredient .emo{font-size:57px}
+      .duo .ingredient strong{font-size:16px}
+      .duo .plus{font-size:28px}
+      .addict h2{font-size:clamp(91px,18.3vw,145px)}
+      .addict .marquee{bottom:22%}
+      .love h2{font-size:clamp(102px,23vw,178px)}
+      .love .heart-art{right:-140px;top:30%;opacity:.5;width:385px}
+      .final h2{font-size:clamp(63px,13vw,96px)}
+      .final .summary{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:490px}
+      .final .summary article{min-height:74px;padding:10px}
+      .final .summary span{font-size:9px}
+      .final .summary strong{font-size:18px}
+      .final .final-tag{font-size:15px;line-height:1.2;margin:13px 0 11px}
+      .final-actions{margin-top:15px;gap:7px}
+      .action{font-size:12px;padding:12px 13px}
+      .nav-hint{display:none}
+      .round{width:45px;height:45px}
+      .next{padding:15px 19px;font-size:14px}
+    }
+    @media(max-width:390px){
+      .slide .inner{padding:102px 19px 120px}
+      .cover h1{font-size:70px}
+      .final .summary article{min-height:66px}
+      .final .summary strong{font-size:15px}
+      .final h2{font-size:57px}
+      .final .final-tag{font-size:13px}
+      .duo .ingredient strong{font-size:14px}
+    }
+    @media(max-height:700px){
+      .slide .inner{padding-top:96px;padding-bottom:100px}
+      .eyebrow{margin-bottom:13px}
+      .lede{margin-top:15px}
+      .number .massive{font-size:clamp(145px,27vh,250px)}
+      .number .number-label{margin-top:15px}
+      .streak h2{font-size:clamp(75px,23vh,165px)}
+      .streak .dots{margin-top:15px}
+      .duo .cards{margin-top:18px}
+      .duo h2{font-size:clamp(57px,12vh,90px)}
+      .final h2{font-size:clamp(56px,12vh,94px)}
+      .final .summary{margin-top:6px}
+      .final .summary article{min-height:70px}
+      .final-actions{margin-top:11px}
+    }
+
+    /* Les six indices : assez petits pour être un jeu, visibles sur mobile. */
+    .hidden-digit{position:absolute;z-index:8;display:inline-flex;align-items:center;gap:4px;padding:7px 10px 6px;border-radius:8px;border:1.5px solid currentColor;font-size:22px;line-height:1;font-weight:900;letter-spacing:-.08em;color:var(--fg);background:color-mix(in srgb,var(--bg) 75%,transparent);box-shadow:3px 4px 0 #0002;opacity:.72;pointer-events:none;transform:rotate(-13deg);font-family:'Space Grotesk',sans-serif}
+    .hidden-digit span{font-size:11px;opacity:.75}
+    .cover .hidden-digit{right:13%;bottom:16%;transform:rotate(15deg);border-color:#ffb7d3;color:#ffdd85}
+    .number .hidden-digit{right:10%;top:24%;transform:rotate(-14deg);border-color:#c74d85;color:#9e2d71}
+    .streak .hidden-digit{right:11%;bottom:18%;transform:rotate(12deg);color:#322179}
+    .spag .hidden-digit{right:9%;bottom:18%;transform:rotate(18deg);color:#ffeb73}
+    .sauce .hidden-digit{right:10%;top:25%;transform:rotate(-11deg);color:#ffda8e}
+    .duo .hidden-digit{right:7%;bottom:16%;transform:rotate(11deg);color:#2d377b}
+    .secret-door{margin-top:14px;width:min(100%,820px);color:#fff8df;background:linear-gradient(125deg,#704381aa,#c0488780);border:2px dashed #ffd183;border-radius:16px;padding:10px 17px;display:flex;align-items:center;gap:13px;text-align:left;min-height:67px;box-shadow:0 6px 0 #0c08164d;transition:background .22s,transform .22s}
+    .secret-door:hover{background:linear-gradient(125deg,#8b509d,#d04c91);transform:translateY(-3px)}
+    .secret-door-lock{font-size:29px;flex-shrink:0;filter:drop-shadow(2px 3px 0 #0003)}
+    .secret-door-copy{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+    .secret-door-copy strong{font-size:17px;letter-spacing:.065em}
+    .secret-door-copy small{font-size:12px;opacity:.85;line-height:1.2;font-weight:700}
+    .secret-door-arrow{font-size:28px;line-height:1}
+    /* Le coffre ne révèle le message qu'après validation du code. */
+    .secret-overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:#100d28d9;backdrop-filter:blur(15px);overflow-y:auto}
+    .secret-overlay.visible{display:flex;animation:secret-fade .3s ease both}
+    @keyframes secret-fade{from{opacity:0}to{opacity:1}}
+    .secret-panel{position:relative;width:min(100%,465px);max-height:calc(100dvh - 36px);overflow:auto;border-radius:28px;padding:39px 31px 32px;text-align:center;background:radial-gradient(circle at 100% 0%,#ffb2b5b3,transparent 55%),linear-gradient(150deg,#fff1ad,#f7bee9 72%,#e0c3fa);color:#241736;border:4px solid #fff9e6;box-shadow:13px 15px 0 #0004,0 30px 90px #07021ecc;animation:secret-panel-in .6s cubic-bezier(.2,1.3,.3,1) both}
+    @keyframes secret-panel-in{from{opacity:0;transform:translateY(50px) scale(.8) rotate(-6deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+    .secret-panel.shake{animation:secret-shake .36s ease}
+    @keyframes secret-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-11px)}50%{transform:translateX(11px)}75%{transform:translateX(-6px)}}
+    .secret-close{position:absolute;top:11px;right:13px;z-index:2;border:0;border-radius:50%;background:#2417361a;color:#241736;font-size:26px;line-height:1;width:36px;height:36px;display:grid;place-items:center}
+    .secret-close:hover{background:#24173635}
+    .secret-big-icon{font-size:69px;line-height:1.1;margin-bottom:12px;animation:bounce 3s ease-in-out infinite}
+    .secret-overline{font-size:11px;font-weight:900;letter-spacing:.2em;color:#733f70;margin-bottom:12px}
+    .secret-panel h3{margin:0;font-size:clamp(54px,11vw,74px);font-weight:900;line-height:.89;letter-spacing:-.09em}
+    .secret-panel h3 em{font-style:normal;color:#e14080;text-shadow:3px 4px 0 #fff8cc}
+    .secret-explainer{margin:20px auto 23px;font-size:15px;line-height:1.45;max-width:330px;font-weight:600}
+    #secretForm{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+    #secretForm label{font-size:11px;font-weight:900;letter-spacing:.15em}
+    #secretCode{width:100%;max-width:320px;margin:auto;text-align:center;border:3px solid #2b2040;border-radius:17px;background:#fff9e8;color:#261a3a;font-family:'Space Grotesk',system-ui,sans-serif;font-size:36px;font-weight:900;letter-spacing:.38em;padding:13px 4px 13px 17px;outline-offset:3px;box-shadow:5px 6px 0 #24173621}
+    #secretCode::placeholder{letter-spacing:.22em;color:#9785a9}
+    #secretCode[aria-invalid="true"]{border-color:#e23c59}
+    .secret-submit{border:0;border-radius:999px;background:#221636;color:#fff4b1;font-weight:900;font-size:16px;padding:15px 21px;box-shadow:0 7px 0 #24173633;min-height:51px;transition:transform .2s,background .2s}
+    .secret-submit:hover{transform:translateY(-2px);background:#473062}
+    .secret-submit span{font-size:23px;margin-left:10px}
+    .secret-feedback{min-height:23px;font-size:13px;font-weight:800;color:#a21c50;margin-top:12px}
+    .secret-panel.unlocked{background:radial-gradient(circle at 50% 22%,#fff5b4 0%,#ffc3d5 52%,#cf9fff 100%);box-shadow:0 0 70px #ffec929c,14px 17px 0 #0004}
+    .secret-panel.unlocked #secretUnlocked{animation:secret-won .68s cubic-bezier(.15,1.5,.4,1) both}
+    @keyframes secret-won{from{opacity:0;transform:scale(.55) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+    .secret-gift{font-size:95px;line-height:1.15;animation:secret-gift-bounce 1.5s ease-in-out infinite;filter:drop-shadow(0 13px 0 #2c103026);margin:18px auto 22px}
+    @keyframes secret-gift-bounce{0%,100%{transform:rotate(-9deg) scale(1)}50%{transform:rotate(9deg) scale(1.09)}}
+    .secret-panel .secret-reward{font-size:clamp(49px,10vw,72px);line-height:.97;color:#b11d66;text-shadow:4px 5px 0 #fff9bd;margin-bottom:15px}
+    .secret-reward-note{font-size:36px;margin:9px auto 24px;color:#b11d66}
+    .secret-finish{width:100%}
+    .secret-spark{position:fixed;pointer-events:none;z-index:120;left:50%;top:45%;font-size:var(--size);animation:secret-burst var(--duration) cubic-bezier(.12,.6,.35,1) var(--delay) both;filter:drop-shadow(0 3px 2px #0002)}
+    @keyframes secret-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}12%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1) rotate(var(--angle))}}
+    @media(max-width:600px){
+      .hidden-digit{font-size:19px;padding:6px 9px}
+      .cover .hidden-digit{right:16%;bottom:19%}
+      .number .hidden-digit{right:8%;top:19%}
+      .streak .hidden-digit{right:10%;bottom:20%}
+      .spag .hidden-digit{right:9%;bottom:19%}
+      .sauce .hidden-digit{right:7%;top:20%}
+      .duo .hidden-digit{right:7%;bottom:17%}
+      .final{overflow-y:auto;overscroll-behavior:contain}
+      .final .inner{height:auto;min-height:100%;padding-top:97px;padding-bottom:127px;justify-content:center}
+      .final .final-tag{margin-bottom:9px}
+      .final .summary article{min-height:65px}
+      .secret-door{min-height:56px;margin-top:11px;padding:8px 13px;border-radius:13px;gap:9px}
+      .secret-door-lock{font-size:24px}
+      .secret-door-copy strong{font-size:14px}
+      .secret-door-copy small{font-size:11px}
+      .secret-panel{padding:30px 23px 24px}
+      .secret-panel h3{font-size:60px}
+      .secret-big-icon{font-size:53px;margin-bottom:9px}
+      .secret-explainer{font-size:14px;margin:13px auto 17px}
+      #secretCode{font-size:30px}
+    }
+    @media(max-height:700px){
+      .final .inner{padding-top:94px;padding-bottom:100px}
+      .final .final-tag{margin-top:9px;margin-bottom:7px}
+      .final-actions{margin-top:9px}
+      .secret-door{margin-top:8px}
+      .secret-panel{max-height:calc(100dvh - 15px)}
+    }
+
+
+    /* Le neuvième écran doit garder le coffre visible sans chevaucher la navigation. */
+    .final{overflow-y:auto;overscroll-behavior:contain}
+    .final .inner{height:auto;min-height:100%;padding-top:107px;padding-bottom:107px;justify-content:center}
+    .final .eyebrow{font-size:12px;margin-bottom:12px}
+    .final h2{font-size:clamp(54px,7vw,91px);line-height:.86}
+    .final .final-tag{font-size:clamp(14px,1.35vw,17px);margin:11px 0 9px}
+    .final .summary{margin-top:5px;gap:8px}
+    .final .summary article{min-height:78px;padding:11px 12px}
+    .final-actions{margin-top:13px}
+    .final-actions .action{padding:12px 17px;font-size:13px}
+    .secret-door{min-height:55px;margin-top:10px}
+    @media(max-width:600px){
+      .final .inner{padding-top:95px;padding-bottom:120px}
+      .final h2{font-size:clamp(57px,13vw,76px)}
+      .final .summary{gap:7px}
+      .final .summary article{min-height:64px;padding:9px 10px}
+      .final .final-tag{font-size:14px;margin:10px 0 8px}
+      .final-actions{margin-top:10px}
+      .final-actions .action{padding:11px 12px;font-size:12px}
+      .secret-door{min-height:55px;margin-top:10px}
+    }
+    @media(max-height:700px){
+      .final .inner{padding-top:95px;padding-bottom:113px}
+      .final h2{font-size:clamp(50px,11vh,75px)}
+      .final .summary article{min-height:66px}
+      .final-actions{margin-top:8px}
+      .secret-door{min-height:52px;margin-top:8px}
+    }
+
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-label="Avancement du récapitulatif"></div>
+  <header class="topbar">
+    <div class="brand-line"><span class="barilla sm" aria-label="Barilla">Barilla</span><small>Recap’Pâtes<br>Édition 2026</small></div>
+    <span class="chapter" id="chapter">01 / 09</span>
+  </header>
+  <main class="deck" id="deck" aria-label="Le Recap’Pâtes 2026 de Maureen">
+    <section class="slide cover active" data-title="Bienvenue" aria-label="Bienvenue" aria-hidden="false">
+      <span class="hidden-digit" aria-label="Chiffre secret 1" title="Un chiffre à garder...">1<span aria-hidden="true">✳</span></span>
+      <div class="cover-plate shape" aria-hidden="true"></div>
+      <div class="shape star" style="right:8%;bottom:5%;color:#ffdc79" aria-hidden="true">✷</div>
+      <div class="inner">
+        <div class="hero"><div class="eyebrow">Pour Maureen · 2026 · édition très spéciale</div>
+          <h1><span>RECAP’</span><span>PÂTES</span></h1>
+          <p class="lede">Cette année, tu n’as pas écouté que ton cœur. Tu as surtout écouté <strong>l’eau bouillir.</strong></p>
+          <div class="intro-chip">Le Wrapped le plus al dente de l’année ✨</div>
+        </div>
+      </div>
+    </section>
+    <section class="slide number" data-title="230 jours" aria-label="230 jours de pâtes" aria-hidden="true">
+      <span class="hidden-digit" aria-label="Chiffre secret 6" title="Un chiffre à garder...">6<span aria-hidden="true">✳</span></span>
+      <div class="shape ring" aria-hidden="true"></div><div class="shape star" aria-hidden="true">✳</div>
+      <div class="inner"><div class="eyebrow">01 — La statistique qui change tout</div>
+        <p class="massive" id="dayCount">230</p>
+        <div class="number-label">JOURS<br>AVEC DES PÂTES.</div>
+        <p class="lede">L’eau a chauffé. La passion aussi. 🍝</p>
+      </div>
+    </section>
+    <section class="slide streak" data-title="La série" aria-label="Plus longue série : 11 jours" aria-hidden="true">
+      <span class="hidden-digit" aria-label="Chiffre secret 1" title="Un chiffre à garder...">1<span aria-hidden="true">✳</span></span>
+      <div class="shape asterisk" aria-hidden="true">✺</div>
+      <div class="inner"><div class="eyebrow">02 — La plus longue série</div>
+        <h2><em>11</em><br>JOURS.</h2>
+        <div class="subhead">Sans lâcher la fourchette.</div>
+        <div class="dates"><span>Du</span><b>17 MARS</b><span>au</span><b>28 MARS</b></div>
+        <div class="dots" aria-label="11 symboles de pâtes, un par jour"></div>
+      </div>
+    </section>
+    <section class="slide spag" data-title="Les préférées" aria-label="Pâtes favorites : spaghetti" aria-hidden="true">
+      <span class="hidden-digit" aria-label="Chiffre secret 2" title="Un chiffre à garder...">2<span aria-hidden="true">✳</span></span>
+      <div class="shape star" aria-hidden="true">✴</div>
+      <svg class="plate-art shape" viewBox="0 0 520 520" role="img" aria-label="Assiette de spaghetti stylisée">
+        <circle cx="260" cy="260" r="245" fill="#fff7e9"/><circle cx="260" cy="260" r="206" fill="#7550a4"/><circle cx="260" cy="260" r="183" fill="#fbe77c"/>
+        <g class="noodles" fill="none" stroke="#e79b38" stroke-width="18" stroke-linecap="round">
+          <path d="M130 218 C195 138 269 338 357 201 S154 135 183 305 S335 383 379 272 S146 268 230 180 S350 365 208 388"/>
+          <path d="M180 144 C121 267 385 131 355 321 S131 385 148 275 S385 161 310 382"/>
+          <path d="M245 125 C371 146 160 374 297 340 S374 190 190 207 S203 370 347 340"/>
+        </g><g fill="#d4555d"><circle cx="185" cy="192" r="12"/><circle cx="322" cy="233" r="10"/><circle cx="239" cy="347" r="12"/></g><g fill="#238c57"><ellipse cx="290" cy="160" rx="8" ry="22" transform="rotate(-35 290 160)"/><ellipse cx="365" cy="285" rx="8" ry="20" transform="rotate(28 365 285)"/></g>
+      </svg>
+      <div class="inner"><div class="eyebrow">03 — Tes pâtes préférées</div>
+        <h2>SPA<br>GHE<br>TTI.</h2>
+        <p class="subhead">Le grand amour en longueur.</p>
+        <p class="lede">Les autres formes ont essayé. Elles n’avaient aucune chance.</p>
+      </div>
+    </section>
+    <section class="slide sauce" data-title="La sauce" aria-label="Sauce favorite : carbonara" aria-hidden="true">
+      <span class="hidden-digit" aria-label="Chiffre secret 0" title="Un chiffre à garder...">0<span aria-hidden="true">✳</span></span>
+      <div class="bowl shape" aria-hidden="true"></div><div class="shape star" aria-hidden="true">✳</div>
+      <div class="inner"><div class="eyebrow">04 — La sauce numéro un</div>
+        <h2>CARBO<br>NARA.</h2>
+        <div class="sauce-badge">Un classique. Une évidence. 👑</div>
+        <p class="lede">Aucune concurrence sérieuse n’a été signalée.</p>
+      </div>
+    </section>
+    <section class="slide duo" data-title="Le duo" aria-label="Duo préféré : allumettes fumées et crème fraîche" aria-hidden="true">
+      <span class="hidden-digit" aria-label="Chiffre secret 4" title="Un chiffre à garder...">4<span aria-hidden="true">✳</span></span>
+      <div class="shape ring" aria-hidden="true"></div>
+      <div class="inner"><div class="eyebrow">05 — Le duo inséparable</div>
+        <h2>TON DUO<br>DE CHOC.</h2>
+        <div class="cards">
+          <div class="ingredient"><span class="emo" aria-hidden="true">🥓</span><strong>ALLUMETTES<br>FUMÉES</strong></div>
+          <div class="plus" aria-hidden="true">+</div>
+          <div class="ingredient"><span class="emo" aria-hidden="true">🥛</span><strong>CRÈME<br>FRAÎCHE</strong></div>
+        </div>
+        <p class="lede">Un duo culte. La recette du bonheur, selon toi.</p>
+      </div>
+    </section>
+    <section class="slide addict" data-title="Le profil" aria-label="Style de mangeuse de pâtes : addicte" aria-hidden="true">
+      <div class="marquee shape" aria-hidden="true">PASTA LOVER · PASTA LOVER · PASTA LOVER</div>
+      <div class="shape star" aria-hidden="true">✳</div>
+      <div class="inner"><div class="eyebrow">06 — Ton profil de mangeuse</div>
+        <p class="kicker">LE VERDICT EST TOMBÉ :</p>
+        <h2>AD<br>DICTE.</h2>
+        <p class="lede">Pas de jugement. Juste beaucoup de respect. 🤝</p>
+      </div>
+    </section>
+    <section class="slide love" data-title="L’amour fou" aria-label="Relation avec les pâtes : amour fou" aria-hidden="true">
+      <svg class="heart-art shape" viewBox="0 0 550 530" role="img" aria-label="Grand cœur jaune">
+        <path d="M275 475 C220 422 57 312 39 187 C21 74 119 23 202 63 C242 83 263 108 275 129 C287 108 308 83 348 63 C431 23 529 74 511 187 C493 312 330 422 275 475Z" fill="#ffe97b" stroke="#321239" stroke-width="14"/>
+        <path d="M126 154 C139 105 170 96 205 113" fill="none" stroke="#fff8ce" stroke-width="30" stroke-linecap="round"/>
+      </svg>
+      <div class="inner"><div class="eyebrow">07 — Ton statut relationnel</div>
+        <h2>AMOUR<br>FOU.</h2>
+        <div class="subhead">Avec les pâtes, c’est du sérieux. ❤️</div>
+        <p class="lede">Et cette relation n’est visiblement pas près de se terminer.</p>
+      </div>
+    </section>
+    <section class="slide final" data-title="Le récap" aria-label="Résumé du Recap’Pâtes" aria-hidden="true">
+      <div class="inner"><div class="eyebrow">Voilà. C’est officiellement ton année al dente.</div>
+        <h2>RECAP’<br>PÂTES <span style="color:#ff85b4">’26.</span></h2>
+        <p class="final-tag">Félicitations, Maureen. Tu es la personne préférée de tes pâtes. (Et la mienne aussi ♡)</p>
+        <div class="summary" aria-label="Résumé des statistiques">
+          <article><span>Jours avec pâtes</span><strong>230 jours 🍝</strong></article>
+          <article><span>Record</span><strong>11 jours 🔥</strong></article>
+          <article><span>Pâtes favorites</span><strong>Spaghetti</strong></article>
+          <article><span>Sauce préférée</span><strong>Carbonara</strong></article>
+          <article><span>Profil</span><strong>Addicte</strong></article>
+          <article><span>Relation</span><strong>Amour fou ❤️</strong></article>
+        </div>
+        <div class="final-actions"><button class="action" type="button" id="posterBtn">↓ Télécharger le poster</button><button class="action secondary" type="button" id="replayBtn">↻ Revoir le Recap’Pâtes</button></div>
+        <button class="secret-door" type="button" id="secretBtn" aria-haspopup="dialog" aria-controls="secretOverlay">
+          <span class="secret-door-lock" aria-hidden="true">🔒</span>
+          <span class="secret-door-copy"><strong>CASE SECRÈTE</strong><small>Tu as repéré les 6 chiffres cachés ?</small></span>
+          <span class="secret-door-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <nav class="nav" aria-label="Navigation entre les écrans">
+    <div class="nav-side"><button type="button" class="round" id="backBtn" aria-label="Écran précédent" disabled>‹</button><span class="nav-hint">← → pour naviguer · glisse sur mobile</span></div>
+    <button type="button" class="next" id="nextBtn">Commencer <span class="arr" aria-hidden="true">→</span></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="secret-overlay" id="secretOverlay" role="dialog" aria-modal="true" aria-labelledby="secretTitle" aria-hidden="true">
+    <div class="secret-panel" id="secretPanel" tabindex="-1">
+      <button class="secret-close" type="button" id="secretClose" aria-label="Fermer la case secrète">×</button>
+      <div id="secretLocked">
+        <div class="secret-big-icon" aria-hidden="true">🔐</div>
+        <p class="secret-overline">RECAP’PÂTES · NIVEAU BONUS</p>
+        <h3 id="secretTitle">La case<br><em>secrète.</em></h3>
+        <p class="secret-explainer">Six petits chiffres se cachent dans les <strong>six premiers écrans</strong>. Entre-les dans l’ordre : le coffre s’ouvrira tout seul !</p>
+        <form id="secretForm" novalidate>
+          <label for="secretCode">TON CODE À 6 CHIFFRES</label>
+          <input type="text" id="secretCode" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••••" aria-describedby="secretFeedback">
+          <button type="submit" class="secret-submit">Déverrouiller <span aria-hidden="true">✦</span></button>
+        </form>
+        <p class="secret-feedback" id="secretFeedback" role="status" aria-live="polite"></p>
+      </div>
+      <div id="secretUnlocked" hidden>
+        <div class="secret-gift" aria-hidden="true">🎁</div>
+        <p class="secret-overline">SURPRISE DÉVERROUILLÉE !</p>
+        <h3 class="secret-reward">Tu l’a bien mérité</h3>
+        <p class="secret-reward-note">♡</p>
+        <button class="secret-submit secret-finish" type="button" id="secretDone">Refermer la surprise <span aria-hidden="true">♥</span></button>
+      </div>
+    </div>
+  </div>
+  <script>
+    'use strict';
+    // Toutes les statistiques proviennent des chiffres choisis pour Maureen.
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progress = document.getElementById('progress');
+    const chapter = document.getElementById('chapter');
+    const back = document.getElementById('backBtn');
+    const next = document.getElementById('nextBtn');
+    const toast = document.getElementById('toast');
+    const dots = document.querySelector('.streak .dots');
+    let index = 0, isMoving = false, toastTimer;
+    for (let i=0;i<11;i++) {
+      const d = document.createElement('i');d.style.setProperty('--r',((i%5)-2)*8+'deg'); dots.appendChild(d);
+    }
+    for (let i=0;i<slides.length;i++) {
+      const b = document.createElement('button');b.type='button';b.setAttribute('aria-label','Afficher l’écran '+(i+1)+' : '+slides[i].dataset.title);
+      b.innerHTML='<span></span>';b.addEventListener('click',()=>go(i));progress.appendChild(b);
+    }
+    function go(target){
+      if(document.getElementById('secretOverlay').classList.contains('visible'))return;
+      if(target<0 || target>=slides.length || target===index || isMoving)return;
+      isMoving=true;
+      slides[index].classList.remove('active');slides[index].setAttribute('aria-hidden','true');
+      index=target;
+      slides[index].classList.add('active');slides[index].setAttribute('aria-hidden','false');
+      updateNav();
+      if(index===1)animateCount();
+      if(index===slides.length-1)confetti(65);
+      setTimeout(()=>isMoving=false,460);
+    }
+    function updateNav(){
+      chapter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+      Array.from(progress.children).forEach((el,i)=>{
+        el.classList.toggle('is-done',i<index);el.classList.toggle('is-active',i===index);
+        if(i===index) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
+      });
+      back.disabled=index===0;
+      next.innerHTML=(index===0?'Commencer':index===slides.length-1?'Recommencer':'Continuer')+' <span class="arr" aria-hidden="true">'+(index===slides.length-1?'↻':'→')+'</span>';
+    }
+    function animateCount(){
+      const node=document.getElementById('dayCount');
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){node.textContent='230';return;}
+      const start=performance.now(),duration=1250;
+      function tick(time){if(index!==1)return;const t=Math.min((time-start)/duration,1);const ease=1-Math.pow(1-t,4);node.textContent=String(Math.round(ease*230));if(t<1)requestAnimationFrame(tick);}
+      requestAnimationFrame(tick);
+    }
+    function confetti(amount){
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const palette=['#f5ed62','#ff70b4','#72e9db','#ff894f','#b9a1f7','#ffffff'];
+      for(let i=0;i<amount;i++){
+        const piece=document.createElement('div');piece.className='confetti-piece';
+        piece.style.setProperty('--left',Math.random()*100+'vw');piece.style.setProperty('--color',palette[i%palette.length]);
+        piece.style.setProperty('--rot',Math.random()*180+'deg');piece.style.setProperty('--dur',(2.4+Math.random()*2.2)+'s');piece.style.setProperty('--drift',(Math.random()*300-150)+'px');
+        piece.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(piece);setTimeout(()=>piece.remove(),5600);
+      }
+    }
+    function message(text){clearTimeout(toastTimer);toast.textContent=text;toast.classList.add('visible');toastTimer=setTimeout(()=>toast.classList.remove('visible'),2800);}
+    back.addEventListener('click',()=>go(index-1));
+    next.addEventListener('click',()=>go(index===slides.length-1?0:index+1));
+    document.getElementById('replayBtn').addEventListener('click',()=>go(0));
+    window.addEventListener('keydown',e=>{
+      // Sur PC, les raccourcis du Wrapped ne doivent jamais intercepter
+      // les touches Entrée / Espace dans le coffre ou sur ses boutons.
+      if(document.getElementById('secretOverlay').classList.contains('visible'))return;
+      if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,button,select,[contenteditable="true"]'))return;
+      if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(Math.min(slides.length-1,index+1));}
+      if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(Math.max(0,index-1));}
+      if(e.key==='Home'){e.preventDefault();go(0);}if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+    });
+    let touchX=0,touchY=0;
+    document.addEventListener('touchstart',e=>{if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;}},{passive:true});
+    document.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(!secretOverlay.classList.contains('visible')&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.2)go(index+(dx<0?1:-1));},{passive:true});
+    document.getElementById('posterBtn').addEventListener('click',downloadPoster);
+    function downloadPoster(){
+      try {
+        const c=document.createElement('canvas');c.width=1080;c.height=1920;
+        const ctx=c.getContext('2d');
+        if(!ctx){message('Le téléchargement du poster est indisponible sur cet appareil.');return;}
+        const W=c.width,H=c.height;
+        ctx.fillStyle='#181433';ctx.fillRect(0,0,W,H);
+        const grad=ctx.createRadialGradient(820,250,10,750,450,700);grad.addColorStop(0,'#5d3377');grad.addColorStop(1,'#181433');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#f171a9';ctx.save();ctx.translate(870,580);ctx.rotate(.2);ctx.beginPath();ctx.ellipse(0,0,290,295,0,0,Math.PI*2);ctx.fill();ctx.restore();
+        ctx.fillStyle='#f8ee71';ctx.font='900 110px Arial';ctx.fillText('RECAP’',60,270);ctx.fillText('PÂTES ’26',60,390);
+        ctx.font='bold 34px Arial';ctx.fillStyle='#ffffff';ctx.fillText('LE WRAPPED DE MAUREEN',65,460);
+        ctx.font='bold 42px Arial';ctx.fillStyle='#1f153a';ctx.save();ctx.translate(720,550);ctx.rotate(-.08);ctx.fillText('🍝',0,0);ctx.restore();
+        const cards=[['JOURS AVEC PÂTES','230 JOURS'],['PLUS LONGUE SÉRIE','11 JOURS'],['PÂTES FAVORITES','SPAGHETTI'],['SAUCE PRÉFÉRÉE','CARBONARA'],['DUO PRÉFÉRÉ','ALLUMETTES FUMÉES'],['AVEC','CRÈME FRAÎCHE'],['PROFIL','ADDICTE'],['RELATION','AMOUR FOU ♡']];
+        const colors=['#edb3ed','#f1ee88','#a6e8ed','#ef9c7d','#c9b3fa','#a0ecb0','#ff8dac','#f6ea70'];
+        for(let i=0;i<cards.length;i++){
+          const x=60+(i%2)*488,y=690+Math.floor(i/2)*231;
+          ctx.fillStyle=colors[i];roundRect(ctx,x,y,460,205,20);ctx.fill();
+          ctx.fillStyle='#26152e';ctx.font='bold 24px Arial';ctx.fillText(cards[i][0],x+24,y+47);
+          ctx.font='bold 44px Arial';ctx.fillText(cards[i][1],x+24,y+123,416);
+        }
+        ctx.fillStyle='#ffafc8';ctx.font='bold 30px Arial';ctx.fillText('17 → 28 MARS · RECORD DE 11 JOURS',61,1672);
+        ctx.fillStyle='#ffffff';ctx.font='bold 35px Arial';ctx.fillText('« La personne préférée de ses pâtes. »',60,1743);
+        ctx.font='bold 23px Arial';ctx.fillStyle='#e2d5ee';ctx.fillText('FAIT AVEC AMOUR & BEAUCOUP DE CARBONARA',60,1831);
+        const a=document.createElement('a');a.download='Recap_Pates_2026_Maureen.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+        message('Ton poster est prêt ! 🍝');
+      } catch(err){message('Impossible de télécharger ici. Essaie dans Chrome ou Safari.');}
+    }
+    function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+    // Mini chasse au trésor : 1, 6, 1, 2, 0, 4 sur les écrans 01 à 06.
+    const secretOverlay=document.getElementById('secretOverlay');
+    const secretPanel=document.getElementById('secretPanel');
+    const secretLocked=document.getElementById('secretLocked');
+    const secretUnlocked=document.getElementById('secretUnlocked');
+    const secretCode=document.getElementById('secretCode');
+    const secretFeedback=document.getElementById('secretFeedback');
+    const secretTrigger=document.getElementById('secretBtn');
+    const secretClose=document.getElementById('secretClose');
+    let lastSecretFocus=null;
+    function openSecret(){
+      lastSecretFocus=document.activeElement;
+      secretLocked.hidden=false;secretUnlocked.hidden=true;
+      secretCode.value='';secretCode.removeAttribute('aria-invalid');secretFeedback.textContent='';
+      secretPanel.classList.remove('unlocked','shake');
+      secretOverlay.classList.add('visible');secretOverlay.setAttribute('aria-hidden','false');
+      secretCode.focus({preventScroll:true});
+    }
+    function closeSecret(){
+      secretOverlay.classList.remove('visible');secretOverlay.setAttribute('aria-hidden','true');
+      document.querySelectorAll('.secret-spark').forEach(el=>el.remove());
+      if(lastSecretFocus&&lastSecretFocus.isConnected) lastSecretFocus.focus({preventScroll:true});
+    }
+    function secretBurst(){
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const palette=['✨','💗','⭐','🎉','🍝','🎊','♡'];
+      for(let i=0;i<55;i++){
+        const p=document.createElement('span');p.className='secret-spark';p.textContent=palette[i%palette.length];
+        const angle=Math.random()*Math.PI*2;const dist=105+Math.random()*Math.max(innerWidth,innerHeight)*.46;
+        p.style.setProperty('--tx',Math.cos(angle)*dist+'px');p.style.setProperty('--ty',Math.sin(angle)*dist+'px');
+        p.style.setProperty('--angle',(Math.random()*780-390)+'deg');p.style.setProperty('--size',(14+Math.random()*24)+'px');
+        p.style.setProperty('--duration',(1.3+Math.random()*1.25)+'s');p.style.setProperty('--delay',(Math.random()*.3)+'s');
+        secretOverlay.appendChild(p);setTimeout(()=>p.remove(),3200);
+      }
+    }
+    secretTrigger.addEventListener('click',openSecret);
+    secretClose.addEventListener('click',closeSecret);
+    document.getElementById('secretDone').addEventListener('click',closeSecret);
+    secretOverlay.addEventListener('click',e=>{if(e.target===secretOverlay)closeSecret();});
+    const CODE_ATTENDU='161204';
+    function verifierEtOuvrir(){
+      // Évite le double déclenchement si on appuie aussi sur Entrée.
+      if(!secretUnlocked.hidden)return true;
+      if(secretCode.value!==CODE_ATTENDU)return false;
+      secretLocked.hidden=true;
+      secretUnlocked.hidden=false;
+      secretFeedback.textContent='';
+      secretPanel.classList.remove('shake');
+      secretPanel.classList.add('unlocked');
+      secretPanel.focus({preventScroll:true});
+      secretBurst();
+      return true;
+    }
+    secretCode.addEventListener('input',()=>{
+      // Fonctionne au clavier du PC, au pavé numérique et par copier-coller.
+      secretCode.value=secretCode.value.normalize('NFKC').replace(/\D/g,'').slice(0,6);
+      secretCode.removeAttribute('aria-invalid');
+      secretFeedback.textContent='';
+      if(secretCode.value.length===6)verifierEtOuvrir();
+    });
+    document.getElementById('secretForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      if(verifierEtOuvrir())return;
+      secretFeedback.textContent=secretCode.value.length!==6?'Entre les 6 chiffres du code.':'Code incorrect. Regarde les étoiles ✳ sur les 6 premiers écrans.';
+      secretCode.setAttribute('aria-invalid','true');
+      secretPanel.classList.remove('shake');void secretPanel.offsetWidth;secretPanel.classList.add('shake');
+      secretCode.focus({preventScroll:true});secretCode.select();
+    });
+    // Le clavier et les flèches du Wrapped restent désactivés tant que le coffre est ouvert.
+    window.addEventListener('keydown',e=>{
+      if(!secretOverlay.classList.contains('visible'))return;
+      if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeSecret();return;}
+      if(['ArrowRight','ArrowLeft','PageUp','PageDown','Home','End',' '].includes(e.key))e.stopImmediatePropagation();
+      if(e.key==='Tab'){
+        const focusables=Array.from(secretOverlay.querySelectorAll('button:not([disabled]),input:not([disabled])')).filter(el=>el.getClientRects().length>0);
+        if(!focusables.length)return;
+        const first=focusables[0],last=focusables[focusables.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+      }
+    },true);
+
+    updateNav();
+  </script>
+</body>
+</html>
